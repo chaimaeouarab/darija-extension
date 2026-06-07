@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English to Darija Translator</title>
+  <style>
+    :root {
+      --font-display: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+      --font-body: "Segoe UI Variable", "Aptos", "Segoe UI", "Helvetica Neue", sans-serif;
+      --bg-1: #fff7f4;
+      --bg-2: #fefdfb;
+      --surface: #ffffff;
+      --surface-soft: #fff3ee;
+      --text-main: #222222;
+      --text-soft: #6c6764;
+      --brand-red: #c1272d;
+      --brand-red-dark: #9e1f24;
+      --brand-green: #0f6a3d;
+      --line: #efd8cf;
+      --shadow: 0 12px 30px rgba(84, 24, 7, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at top right, #ffe8de 0%, transparent 46%),
+        radial-gradient(circle at bottom left, #ffe5cf 0%, transparent 40%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      padding: 14px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: calc(100vh - 28px);
+    }
+
+    .panel-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      overflow: auto;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(120deg, #fff0ea, #ffffff);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .hero-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: linear-gradient(140deg, var(--brand-red), var(--brand-red-dark));
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(193, 39, 45, 0.3);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--brand-red-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .hero-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: var(--text-soft);
+    }
+
+    /* ── Language badge ── */
+    .language-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .source-lang,
+    .target-lang {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .target-lang { color: var(--brand-green); }
+
+    /* ── API Key section ── */
+    .api-key-section {
+      background: #fff9f6;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .api-key-section label {
+      font-size: 11px;
+      font-family: var(--font-display);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #6a4033;
+    }
+
+    .api-key-hint {
+      font-size: 10px;
+      color: var(--text-soft);
+      margin: 0;
+    }
+
+    .api-key-hint a {
+      color: var(--brand-red);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .api-key-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .api-key-input {
+      flex: 1;
+      font-family: var(--font-body);
+      font-size: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text-main);
+      padding: 7px 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .api-key-input:focus {
+      outline: none;
+      border-color: #d76c45;
+      box-shadow: 0 0 0 3px rgba(199, 91, 50, 0.12);
+    }
+
+    .api-key-save-btn {
+      flex: 0 0 auto;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 7px 13px;
+      background: linear-gradient(140deg, var(--brand-red), var(--brand-red-dark));
+      color: #fff;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .api-key-save-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .api-key-feedback {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand-green);
+      display: none;
+    }
+
+    .api-key-feedback.visible { display: block; }
+
+    /* ── Input / Output ── */
+    .input-section,
+    .output-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      font-family: var(--font-display);
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #6a4033;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 95px;
+      resize: vertical;
+      font-family: var(--font-body);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      padding: 11px;
+      font-size: 14px;
+      line-height: 1.5;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #d76c45;
+      box-shadow: 0 0 0 3px rgba(199, 91, 50, 0.14);
+    }
+
+    .output-area {
+      min-height: 95px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      background: #fff;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .output-area.loading {
+      color: var(--text-soft);
+      font-style: italic;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* ── Buttons ── */
+    .button-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      padding: 10px 12px;
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .primary-btn {
+      background: linear-gradient(140deg, var(--brand-red), var(--brand-red-dark));
+      color: #fff;
+      box-shadow: 0 8px 14px rgba(193, 39, 45, 0.2);
+    }
+
+    .secondary-btn {
+      background: #efddd3;
+      color: #5c372b;
+      border: 1px solid #e3c4b5;
+    }
+
+    /* ── Status ── */
+    .status {
+      display: none;
+      margin-top: 2px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      border: 1px solid transparent;
+    }
+
+    .status.info    { background: #eaf4fc; color: #1d5d84; border-color: #c8e6f7; }
+    .status.error   { background: #ffe8e8; color: #7c1f24; border-color: #f3bfc2; }
+    .status.success { background: #e9f8ee; color: #1a6a3f; border-color: #c1ebd0; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed #e8cfc3;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #8a7c76;
+      text-align: center;
+    }
+
+    @media (max-width: 380px) {
+      .hero-title { font-size: 16px; }
+      button { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel-shell">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-logo" aria-hidden="true">🇲🇦</div>
+        <div>
+          <h2 class="hero-title">Darija Lens</h2>
+          <p class="hero-sub">English → Darija | الدارجة المغربية</p>
+        </div>
+      </div>
+
+      <!-- Language badge -->
+      <div class="language-badge">
+        <span class="source-lang">EN English</span>
+        <span>→</span>
+        <span class="target-lang">MA Darija</span>
+      </div>
+
+      <!-- Groq API Key ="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"-->
+      <div class="api-key-section">
+        <div class="api-key-row">
+          <input type="password" id="apiKeyInput" class="api-key-input" placeholder="gsk_..." />
+          <button id="saveApiKeyBtn" class="api-key-save-btn">Save</button>
+        </div>
+        <span id="apiKeyFeedback" class="api-key-feedback">✓ Groq API key saved</span>
+      </div>
+
+      <!-- Input -->
+      <div class="input-section">
+        <label for="inputText">English Text</label>
+        <textarea id="inputText" placeholder="Type or select text from any webpage..."></textarea>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="button-group">
+        <button id="translateBtn" class="primary-btn">Translate</button>
+        <button id="clearBtn" class="secondary-btn">Clear</button>
+      </div>
+
+      <!-- Output -->
+      <div class="output-section">
+        <label>Darija Output — الدارجة</label>
+        <div id="outputText" class="output-area"></div>
+      </div>
+
+      <div class="button-group">
+        <button id="copyBtn" class="secondary-btn">Copy Translation</button>
+      </div>
+
+      <div id="statusMessage" class="status"></div>
+
+      <div class="footer">
+        <p>Select text on any page → right-click → "Translate to Darija"</p>
+      </div>
+
+    </div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
